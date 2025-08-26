@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VyBBe - Food Ordering System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1778F2;
+            --primary-dark: #0E5CC0;
+            --accent: #10B981;
+            --danger: #FF4757;
+            --warning: #F39C12;
+            --bg: #F7FBFF;
+            --text: #333;
+            --light-text: #666;
+            --border: #e7eef7;
+            --card-bg: #fff;
+        }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .logo-text p {
+            font-size: 12px;
+            color: var(--light-text);
+            margin-top: -4px;
+        }
+        
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cart-btn {
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 12px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin: 24px 0;
+        }
+        
+        .hero-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .hero-content {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 16px;
+        }
+        
+        .hero-badge {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            width: fit-content;
+        }
+        
+        .hero-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        
+        .hero-description {
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+        
+        .hero-categories {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .category-chip {
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+        }
+        
+        .category-chip.active {
+            background: #f5f7ff;
+        }
+        
+        .hero-image {
+            height: 280px;
+            overflow: hidden;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Category Tabs */
+        .category-tabs {
+            margin: 24px 0;
+        }
+        
+        .tabs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        
+        .tab-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab-emoji {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+        
+        .tab-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        
+        .tab-subtitle {
+            font-size: 12px;
+            color: var(--light-text);
+        }
+        
+        /* Menu Section */
+        .menu-section {
+            margin: 40px 0;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .section-subtitle {
+            color: var(--light-text);
+            font-size: 14px;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .menu-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .menu-image {
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .menu-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            background: linear-gradient(45deg, #f5f7ff, #e2e8f0);
+        }
+        
+        .menu-card:hover .menu-image img {
+            transform: scale(1.05);
+        }
+        
+        .menu-content {
+            padding: 16px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .menu-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .menu-badge {
+            font-size: 12px;
+            color: var(--light-text);
+        }
+        
+        .menu-select {
+            padding: 10px;
+            border-radius: 10px;
+            background: #f5f7ff;
+            border: 1px solid var(--border);
+            outline: none;
+            width: 100%;
+        }
+        
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+        
+        .menu-price {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+        }
+        
+        /* Cart Drawer */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 100%;
+            max-width: 420px;
+            background: var(--card-bg);
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+        
+        .cart-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-title {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+        }
+        
+        .cart-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--light-text);
+        }
+        
+        .cart-items {
+            padding: 16px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .item-info {
+            flex-grow: 1;
+        }
+        
+        .item-name {
+            font-weight: 600;
+        }
+        
+        .item-details {
+            font-size: 12px;
+            color: var(--light-text);
+            margin-top: 4px;
+        }
+        
+        .item-price {
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        
+        .item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .item-remove {
+            color: #ff4757;
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 12px;
+        }
+        
+        .cart-footer {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .cart-totals {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .total-final {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .checkout-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .checkout-btn:not(:disabled):hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* Modals */
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 16px;
+            z-index: 1001;
+            width: 90%;
+            max-width: 500px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal.active {
+            display: block;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--primary);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--light-text);
+        }
+        
+        .modal-body {
+            padding: 20px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+        
+        /* Payment Options */
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-option.selected {
+            border-color: var(--primary);
+            background-color: #f5f7ff;
+        }
+        
+        .payment-option input {
+            margin-right: 12px;
+        }
+        
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f7ff;
+            border-radius: 8px;
+            font-size: 20px;
+            color: var(--primary);
+        }
+        
+        .payment-info {
+            flex-grow: 1;
+        }
+        
+        .payment-name {
+            font-weight: 600;
+        }
+        
+        .payment-description {
+            font-size: 12px;
+            color: var(--light-text);
+        }
+        
+        /* PhonePe Payment Modal */
+        .phonepay-modal {
+            text-align: center;
+        }
+        
+        .phonepay-modal .modal-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: #f5f7ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: var(--primary);
+        }
+        
+        .payment-amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .payment-timer {
+            font-size: 16px;
+            color: var(--light-text);
+        }
+        
+        .payment-success {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1002;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            display: none;
+        }
+        
+        .toast.active {
+            display: flex;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .toast-error {
+            background: #ff6b6b;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translate(-50%, 100px);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-50%, 0);
+                opacity: 1;
+            }
+        }
+        
+        /* Staff Panel */
+        .staff-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 1001;
+            display: none;
+            overflow-y: auto;
+        }
+        
+        .staff-panel.active {
+            display: block;
+        }
+        
+        .staff-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--primary);
+            color: white;
+        }
+        
+        .staff-title {
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        .staff-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: white;
+        }
+        
+        .staff-content {
+            padding: 20px;
+        }
+        
+        .staff-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--light-text);
+        }
+        
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .order-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .order-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .order-id {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .order-time {
+            font-size: 12px;
+            color: var(--light-text);
+        }
+        
+        .order-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-received {
+            background: rgba(30, 144, 255, 0.1);
+            color: var(--primary);
+        }
+        
+        .status-preparing {
+            background: rgba(243, 156, 18, 0.1);
+            color: var(--warning);
+        }
+        
+        .status-delivered {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent);
+        }
+        
+        .status-cancelled {
+            background: rgba(255, 71, 87, 0.1);
+            color: var(--danger);
+        }
+        
+        .order-customer {
+            margin-bottom: 15px;
+        }
+        
+        .customer-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .customer-info {
+            font-size: 14px;
+            color: var(--light-text);
+        }
+        
+        .order-items {
+            margin-bottom: 15px;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .item-quantity {
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        
+        .order-totals {
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .order-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        
+        .btn-preparing {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-delivered {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-cancelled {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .action-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--light-text);
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        /* Loading Spinner */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            grid-column: 1 / -1;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-image {
+                height: 200px;
+            }
+            
+            .tabs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .orders-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-drawer {
+                max-width: 100%;
+            }
+            
+            .staff-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .order-actions {
+                flex-direction: column;
+            }
+            
+            .payment-option {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .payment-icon {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">👨‍🍳</div>
+                    <div class="logo-text">
+                        <h1>VyBBe</h1>
+                        <p>Delicious • Fast • Fresh</p>
+                    </div>
+                </div>
+                <div class="header-buttons">
+                    <button class="btn btn-outline" id="staffLoginBtn">Staff Login</button>
+                    <button class="btn btn-primary cart-btn" id="cartBtn">
+                        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-card">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <div class="hero-badge">VyBBe Special</div>
+                        <h2 class="hero-title">Momos, Rolls & Drinks — order in seconds.</h2>
+                        <p class="hero-description">Freshly made, pocket-friendly prices. Tap a dish to add to cart. Free condiments with all momos.</p>
+                        <div class="hero-categories">
+                            <div class="category-chip active" data-category="momos">Momos</div>
+                            <div class="category-chip" data-category="rolls">Rolls</div>
+                            <div class="category-chip" data-category="drinks">Drinks</div>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div style="width:100%;height:100%;background:linear-gradient(45deg, #4facfe, #00f2fe);display:flex;align-items:center;justify-content:center;color:white;font-size:20px;">
+                            VyBBe Special Momos
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Category Tabs -->
+        <section class="category-tabs">
+            <div class="tabs-grid">
+                <div class="tab-card" data-category="momos">
+                    <div class="tab-emoji">🥟</div>
+                    <div class="tab-title">Momos</div>
+                    <div class="tab-subtitle">VyBBe specials</div>
+                </div>
+                <div class="tab-card" data-category="rolls">
+                    <div class="tab-emoji">🌯</div>
+                    <div class="tab-title">Rolls (Wrap)</div>
+                    <div class="tab-subtitle">VyBBe specials</div>
+                </div>
+                <div class="tab-card" data-category="drinks">
+                    <div class="tab-emoji">🥤</div>
+                    <div class="tab-title">Soft Drinks</div>
+                    <div class="tab-subtitle">VyBBe specials</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Menu Sections -->
+        <section class="menu-section" id="momos-section">
+            <div class="section-header">
+                <div>
+                    <h3 class="section-title">🥟 Momos</h3>
+                    <p class="section-subtitle">Hand-picked VyBBe favourites</p>
+                </div>
+            </div>
+            <div class="menu-grid">
+                <!-- Veg Steamed Momos -->
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <div style="width:100%;height:100%;background:linear-gradient(45deg, #a1c4fd, #c2e9fb);display:flex;align-items:center;justify-content:center;color:white;font-size:16px;">
+                            Veg Steamed Momos
+                        </div>
+                    </div>
+                    <div class="menu-content">
+                        <h4 class="menu-name">Veg VyBBe Steamed Momos</h4>
+                        <div class="menu-badge">Selected: Half (6 pcs)</div>
+                        <select class="menu-select">
+                            <option value="half">Half (6 pcs) — ₹39</option>
+                            <option value="full">Full (12 pcs) — ₹49</option>
+                        </select>
+                        <div class="menu-footer">
+                            <div class="menu-price">₹39</div>
+                            <button class="btn btn-primary add-to-cart" data-name="Veg VyBBe Steamed Momos" data-baseprice="39" data-variant="Half (6 pcs)">Add</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Veg Fried Momos -->
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <div style="width:100%;height:100%;background:linear-gradient(45deg, #ff9a9e, #fad0c4);display:flex;align-items:center;justify-content:center;color:white;font-size:16px;">
+                            Veg Fried Momos
+                        </div>
+                    </div>
+                    <div class="menu-content">
+                        <h4 class="menu-name">Veg VyBBe Fried Momos</h4>
+                        <div class="menu-badge">Selected: Half (6 pcs)</div>
+                        <select class="menu-select">
+                            <option value="half">Half (6 pcs) — ₹45</option>
+                            <option value="full">Full (12 pcs) — ₹59</option>
+                        </select>
+                        <div class="menu-footer">
+                            <div class="menu-price">₹45</div>
+                            <button class="btn btn-primary add-to-cart" data-name="Veg VyBBe Fried Momos" data-baseprice="45" data-variant="Half (6 pcs)">Add</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Paneer Steamed Momos -->
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <div style="width:100%;height:100%;background:linear-gradient(45deg, #ffecd2, #fcb69f);display:flex;align-items:center;justify-content:center;color:white;font-size:16px;">
+                            Paneer Steamed Momos
+                        </div>
+                    </div>
+                    <div class="menu-content">
+                        <h4 class="menu-name">Paneer VyBBe Steamed Momos</h4>
+                        <div class="menu-badge">Selected: Half (6 pcs)</div>
+                        <select class="menu-select">
+                            <option value="half">Half (6 pcs) — ₹49</option>
+                            <option value="full">Full (12 pcs) — ₹69</option>
+                        </select>
+                        <div class="menu-footer">
+                            <div class="menu-price">₹49</div>
+                            <button class="btn btn-primary add-to-cart" data-name="Paneer VyBBe Steamed Momos" data-baseprice="49" data-variant="Half (6 pcs)">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="menu-section" id="rolls-section" style="display: none;">
+            <div class="section-header">
+                <div>
+                    <h3 class="section-title">🌯 Rolls (Wrap)</h3>
+                    <p class="section-subtitle">Hand-picked VyBBe favourites</p>
+                </div>
+            </div>
+            <div class="menu-grid">
+                <!-- Chaap Roll -->
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <div style="width:100%;height:100%;background:linear-gradient(45deg, #ff9a9e, #fecfef);display:flex;align-items:center;justify-content:center;color:white;font-size:16px;">
+                            Chaap Roll
+                        </div>
+                    </div>
+                    <div class="menu-content">
+                        <h4 class="menu-name">Chaap VyBBe Roll</h4>
+                        <div class="menu-footer">
+                            <div class="menu-price">₹49</div>
+                            <button class="btn btn-primary add-to-cart" data-name="Chaap VyBBe Roll" data-baseprice="49">Add</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Paneer Roll -->
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <div style="width:100%;height:100%;background:linear-gradient(45deg, #a1c4fd, #c2e9fb);display:flex;align-items:center;justify-content:center;color:white;font-size:16px;">
+                            Paneer Roll
+                        </div>
+                    </div>
+                    <div class="menu-content">
+                        <h4 class="menu-name">Paneer VyBBe Roll</h4>
+                        <div class="menu-footer">
+                            <div class="menu-price">₹69</div>
+                            <button class="btn btn-primary add-to-cart" data-name="Paneer VyBBe Roll" data-baseprice="69">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="menu-section" id="drinks-section" style="display: none;">
+            <div class="section-header">
+                <div>
+                    <h3 class="section-title">🥤 Soft Drinks</h3>
+                    <p class="section-subtitle">Hand-picked VyBBe favourites</p>
+                </div>
+            </div>
+            <div class="menu-grid">
+                <!-- Soft Drinks -->
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <div style="width:100%;height:100%;background:linear-gradient(45deg, #4facfe, #00f2fe);display:flex;align-items:center;justify-content:center;color:white;font-size:16px;">
+                            Soft Drinks
+                        </div>
+                    </div>
+                    <div class="menu-content">
+                        <h4 class="menu-name">200 ml Glass</h4>
+                        <div class="menu-badge">Selected: Coke</div>
+                        <select class="menu-select">
+                            <option value="coke">Coke</option>
+                            <option value="mountain-dew">Mountain Dew</option>
+                            <option value="sprite">Sprite</option>
+                            <option value="thumbsup">Thums Up</option>
+                        </select>
+                        <div class="menu-footer">
+                            <div class="menu-price">₹20</div>
+                            <button class="btn btn-primary add-to-cart" data-name="200 ml Glass" data-baseprice="20" data-variant="Coke">Add</button>
+                        </div>
+                    </div>
+        </section>
+    </main>
+    
+    <footer class="container" style="margin-top: 60px; margin-bottom: 40px; text-align: center; color: var(--light-text);">
+        <p>© 2023 VyBBe. Crafted with ❤️ for delicious moments.</p>
+    </footer>
+    
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3 class="cart-title">Your Cart</h3>
+            <button class="cart-close" id="closeCart">✖</button>
+        </div>
+        <div class="cart-items">
+            <!-- Cart items will be added here dynamically -->
+            <p style="text-align: center; color: var(--light-text); padding: 20px;">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-totals">
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <span>₹0</span>
+                </div>
+                <div class="total-row">
+                    <span>Delivery</span>
+                    <span>₹15</span>
+                </div>
+                <div class="total-row total-final">
+                    <span>Total</span>
+                    <span>₹15</span>
+                </div>
+            </div>
+            <button class="checkout-btn" disabled>Place Order</button>
+        </div>
+    </div>
+    
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-header">
+            <h3 class="modal-title">Checkout</h3>
+            <button class="modal-close" id="closeCheckout">✖</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label class="form-label" for="customerName">Full Name *</label>
+                <input type="text" class="form-input" id="customerName" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="customerPhone">Phone Number *</label>
+                <input type="tel" class="form-input" id="customerPhone" placeholder="Enter your phone number">
+                <div class="phone-verification" style="margin-top: 8px; display: none;">
+                    <button type="button" class="btn btn-outline" id="sendOtpBtn" style="font-size: 12px; padding: 6px 12px;">Send OTP</button>
+                    <div id="otpSection" style="display: none; margin-top: 10px;">
+                        <input type="text" class="form-input" id="otpInput" placeholder="Enter OTP" style="margin-bottom: 8px;">
+                        <button type="button" class="btn btn-outline" id="verifyOtpBtn" style="font-size: 12px; padding: 6px 12px;">Verify OTP</button>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="customerAddress">Delivery Address *</label>
+                <textarea class="form-input form-textarea" id="customerAddress" placeholder="Enter your delivery address"></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="specialInstructions">Special Instructions (optional)</label>
+                <textarea class="form-input form-textarea" id="specialInstructions" placeholder="Any special instructions for delivery"></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Payment Method</label>
+                <div class="payment-options">
+                    <label class="payment-option" id="phonePeOption">
+                        <input type="radio" name="paymentMethod" value="phonepe">
+                        <div class="payment-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="payment-info">
+                            <div class="payment-name">PhonePe</div>
+                            <div class="payment-description">Pay securely with PhonePe UPI</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="cancelCheckout">Cancel</button>
+            <button class="btn btn-primary" id="confirmOrder" disabled>Proceed to Pay</button>
+        </div>
+    </div>
+    
+    <!-- PhonePe Payment Modal -->
+    <div class="modal phonepay-modal" id="phonePeModal">
+        <div class="modal-header">
+            <h3 class="modal-title">Pay with PhonePe</h3>
+            <button class="modal-close" id="closePhonePe">✖</button>
+        </div>
+        <div class="modal-body">
+            <div class="qr-code">
+                <i class="fas fa-qrcode"></i>
+            </div>
+            <div class="payment-amount" id="phonePeAmount">₹0</div>
+            <p>Scan the QR code with your PhonePe app to complete payment</p>
+            <div class="payment-timer" id="paymentTimer">Time remaining: 10:00</div>
+            <div class="payment-success" id="paymentSuccess" style="display: none;">
+                <i class="fas fa-check-circle"></i> Payment Successful!
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="cancelPayment">Cancel Payment</button>
+            <button class="btn btn-primary" id="paymentDone" style="display: none;">Done</button>
+        </div>
+    </div>
+    
+    <!-- Staff Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-header">
+            <h3 class="modal-title">Staff Login</h3>
+            <button class="modal-close" id="closeLogin">✖</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label class="form-label" for="staffId">Staff ID</label>
+                <input type="text" class="form-input" id="staffId" placeholder="Enter your staff ID">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="staffPassword">Password</label>
+                <input type="password" class="form-input" id="staffPassword" placeholder="Enter your password">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" id="cancelLogin">Cancel</button>
+            <button class="btn btn-primary" id="confirmLogin">Login</button>
+        </div>
+    </div>
+    
+    <!-- Staff Panel -->
+    <div class="staff-panel" id="staffPanel">
+        <div class="staff-header">
+            <h3 class="staff-title">VyBBe Staff Panel</h3>
+            <button class="staff-close" id="closeStaffPanel">✖</button>
+        </div>
+        <div class="staff-content">
+            <div class="staff-stats">
+                <div class="stat-box">
+                    <div class="stat-value" id="totalOrders">0</div>
+                    <div class="stat-label">Total Orders</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="receivedOrders">0</div>
+                    <div class="stat-label">Received</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="preparingOrders">0</div>
+                    <div class="stat-label">Preparing</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="deliveredOrders">0</div>
+                    <div class="stat-label">Delivered</div>
+                </div>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-status="all">All Orders</button>
+                <button class="filter-btn" data-status="received">Received</button>
+                <button class="filter-btn" data-status="preparing">Preparing</button>
+                <button class="filter-btn" data-status="delivered">Delivered</button>
+                <button class="filter-btn" data-status="cancelled">Cancelled</button>
+            </div>
+            
+            <div class="orders-grid" id="ordersContainer">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Order placed successfully!</span>
+    </div>
+    
+    <script>
+        // DOM Elements
+        const overlay = document.getElementById('overlay');
+        const cartBtn = document.getElementById('cartBtn');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const closeCart = document.getElementById('closeCart');
+        const cartCount = document.getElementById('cartCount');
+        const checkoutModal = document.getElementById('checkoutModal');
+        const closeCheckout = document.getElementById('closeCheckout');
+        const cancelCheckout = document.getElementById('cancelCheckout');
+        const confirmOrderBtn = document.getElementById('confirmOrder');
+        const staffLoginBtn = document.getElementById('staffLoginBtn');
+        const loginModal = document.getElementById('loginModal');
+        const closeLogin = document.getElementById('closeLogin');
+        const cancelLogin = document.getElementById('cancelLogin');
+        const confirmLogin = document.getElementById('confirmLogin');
+        const closeStaffPanel = document.getElementById('closeStaffPanel');
+        const staffPanel = document.getElementById('staffPanel');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        const ordersContainer = document.getElementById('ordersContainer');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const categoryChips = document.querySelectorAll('.category-chip');
+        const tabCards = document.querySelectorAll('.tab-card');
+        const menuSections = document.querySelectorAll('.menu-section');
+        const phonePeModal = document.getElementById('phonePeModal');
+        const closePhonePe = document.getElementById('closePhonePe');
+        const cancelPayment = document.getElementById('cancelPayment');
+        const paymentDone = document.getElementById('paymentDone');
+        const phonePeAmount = document.getElementById('phonePeAmount');
+        const paymentTimer = document.getElementById('paymentTimer');
+        const paymentSuccess = document.getElementById('paymentSuccess');
+        const sendOtpBtn = document.getElementById('sendOtpBtn');
+        const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+        const otpInput = document.getElementById('otpInput');
+        const otpSection = document.getElementById('otpSection');
+        const customerPhone = document.getElementById('customerPhone');
+        const phoneVerification = document.querySelector('.phone-verification');
+        
+        // Cart State
+        let cartItems = [];
+        let allOrders = [];
+        let currentFilter = 'all';
+        let paymentInterval;
+        let timeLeft = 600; // 10 minutes in seconds
+        let isPhoneVerified = false;
+        let generatedOtp = '';
+        
+        // Initialize
+        initializeApp();
+        
+        function initializeApp() {
+            loadOrdersFromStorage();
+            updateCartCount();
+            updateCartItems();
+            setupEventListeners();
+        }
+        
+        function setupEventListeners() {
+            // Cart events
+            cartBtn.addEventListener('click', toggleCart);
+            closeCart.addEventListener('click', toggleCart);
+            
+            // Checkout events
+            document.querySelector('.checkout-btn').addEventListener('click', () => {
+                if (cartItems.length > 0) {
+                    toggleModal(checkoutModal);
+                }
+            });
+            closeCheckout.addEventListener('click', () => toggleModal(checkoutModal));
+            cancelCheckout.addEventListener('click', () => toggleModal(checkoutModal));
+            confirmOrderBtn.addEventListener('click', initiatePhonePePayment);
+            
+            // Staff login events
+            staffLoginBtn.addEventListener('click', () => toggleModal(loginModal));
+            closeLogin.addEventListener('click', () => toggleModal(loginModal));
+            cancelLogin.addEventListener('click', () => toggleModal(loginModal));
+            confirmLogin.addEventListener('click', staffLogin);
+            
+            // Staff panel events
+            closeStaffPanel.addEventListener('click', () => {
+                staffPanel.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+            
+            // PhonePe payment events
+            closePhonePe.addEventListener('click', closePhonePeModal);
+            cancelPayment.addEventListener('click', closePhonePeModal);
+            paymentDone.addEventListener('click', () => {
+                closePhonePeModal();
+                placeOrder();
+            });
+            
+            // Overlay event
+            overlay.addEventListener('click', () => {
+                cartDrawer.classList.remove('open');
+                checkoutModal.classList.remove('active');
+                loginModal.classList.remove('active');
+                phonePeModal.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+            
+            // Category filter events
+            categoryChips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const category = chip.getAttribute('data-category');
+                    filterMenuByCategory(category);
+                });
+            });
+            
+            // Tab card events
+            tabCards.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const category = tab.getAttribute('data-category');
+                    filterMenuByCategory(category);
+                });
+            });
+            
+            // Staff filter events
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const status = button.getAttribute('data-status');
+                    filterOrders(status);
+                });
+            });
+            
+            // Add to cart events
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const card = this.closest('.menu-card');
+                    const name = this.getAttribute('data-name');
+                    const basePrice = parseInt(this.getAttribute('data-baseprice'));
+                    let variant = this.getAttribute('data-variant') || null;
+                    
+                    // If there's a select element, get the selected option
+                    if (card.querySelector('.menu-select')) {
+                        const select = card.querySelector('.menu-select');
+                        const selectedOption = select.options[select.selectedIndex];
+                        variant = selectedOption.textContent.split('—')[0].trim();
+                    }
+                    
+                    addToCart({ 
+                        name, 
+                        basePrice,
+                        price: basePrice, 
+                        variant,
+                        quantity: 1
+                    });
+                });
+            });
+            
+            // Menu select change events
+            document.querySelectorAll('.menu-select').forEach(select => {
+                select.addEventListener('change', function() {
+                    const priceText = this.options[this.selectedIndex].textContent.split('—')[1].trim();
+                    const price = parseInt(priceText.replace('₹', ''));
+                    const card = this.closest('.menu-card');
+                    card.querySelector('.menu-price').textContent = `₹${price}`;
+                    card.querySelector('.menu-badge').textContent = `Selected: ${this.options[this.selectedIndex].textContent.split('—')[0].trim()}`;
+                    
+                    // Update the add to cart button data
+                    const addButton = card.querySelector('.add-to-cart');
+                    addButton.setAttribute('data-baseprice', price);
+                    addButton.setAttribute('data-variant', this.options[this.selectedIndex].textContent.split('—')[0].trim());
+                });
+            });
+            
+            // Phone verification events
+            customerPhone.addEventListener('input', () => {
+                const phone = customerPhone.value;
+                if (phone.length === 10) {
+                    phoneVerification.style.display = 'block';
+                } else {
+                    phoneVerification.style.display = 'none';
+                    otpSection.style.display = 'none';
+                    isPhoneVerified = false;
+                    updateConfirmOrderButton();
+                }
+            });
+            
+            sendOtpBtn.addEventListener('click', sendOtp);
+            verifyOtpBtn.addEventListener('click', verifyOtp);
+        }
+        
+        function filterMenuByCategory(category) {
+            // Update active category chips
+            categoryChips.forEach(chip => {
+                chip.classList.toggle('active', chip.getAttribute('data-category') === category);
+            });
+            
+            // Show/hide menu sections
+            menuSections.forEach(section => {
+                if (section.id === `${category}-section`) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        }
+        
+        function toggleCart() {
+            cartDrawer.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+        
+        function toggleModal(modal) {
+            modal.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+        
+        function showToast(message, isError = false) {
+            toastMessage.textContent = message;
+            toast.classList.toggle('toast-error', isError);
+            toast.classList.add('active');
+            
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+        
+        function addToCart(item) {
+            // Check if item already exists in cart
+            const existingItemIndex = cartItems.findIndex(
+                cartItem => cartItem.name === item.name && cartItem.variant === item.variant
+            );
+            
+            if (existingItemIndex !== -1) {
+                // Update quantity if item already exists
+                cartItems[existingItemIndex].quantity += 1;
+                cartItems[existingItemIndex].price = cartItems[existingItemIndex].basePrice * cartItems[existingItemIndex].quantity;
+                showToast(`Increased quantity of ${item.name}`);
+            } else {
+                // Add new item to cart
+                cartItems.push(item);
+                showToast(`${item.name} added to cart!`);
+            }
+            
+            updateCartCount();
+            updateCartItems();
+        }
+        
+        function updateCartCount() {
+            const totalItems = cartItems.reduce((total, item) => total + (item.quantity || 1), 0);
+            cartCount.textContent = totalItems;
+        }
+        
+        function updateCartItems() {
+            const cartItemsContainer = document.querySelector('.cart-items');
+            const checkoutBtn = document.querySelector('.checkout-btn');
+            
+            if (cartItems.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align: center; color: var(--light-text); padding: 20px;">Your cart is empty.</p>';
+                checkoutBtn.disabled = true;
+                return;
+            }
+            
+            let itemsHTML = '';
+            let subtotal = 0;
+            
+            cartItems.forEach((item, index) => {
+                const itemQuantity = item.quantity || 1;
+                const itemTotal = item.basePrice * itemQuantity;
+                subtotal += itemTotal;
+                
+                itemsHTML += `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <div class="item-name">${item.name}</div>
+                            ${item.variant ? `<div class="item-details">${item.variant}</div>` : ''}
+                            <div class="item-price">₹${itemTotal} (₹${item.basePrice} × ${itemQuantity})</div>
+                        </div>
+                        <div class="item-quantity">
+                            <button class="quantity-btn" data-index="${index}" data-action="decrease">-</button>
+                            <span>${itemQuantity}</span>
+                            <button class="quantity-btn" data-index="${index}" data-action="increase">+</button>
+                            <button class="item-remove" data-index="${index}">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            const delivery = 15;
+            const total = subtotal + delivery;
+            
+            cartItemsContainer.innerHTML = itemsHTML;
+            
+            document.querySelector('.cart-totals .total-row:nth-child(1) span:last-child').textContent = `₹${subtotal}`;
+            document.querySelector('.cart-totals .total-row:nth-child(2) span:last-child').textContent = `₹${delivery}`;
+            document.querySelector('.cart-totals .total-row:nth-child(3) span:last-child').textContent = `₹${total}`;
+            
+            checkoutBtn.disabled = false;
+            
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.item-remove').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    cartItems.splice(index, 1);
+                    updateCartCount();
+                    updateCartItems();
+                });
+            });
+            
+            // Add event listeners to quantity buttons
+            document.querySelectorAll('.quantity-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    const action = this.getAttribute('data-action');
+                    
+                    if (action === 'increase') {
+                        cartItems[index].quantity = (cartItems[index].quantity || 1) + 1;
+                        cartItems[index].price = cartItems[index].basePrice * cartItems[index].quantity;
+                    } else if (action === 'decrease' && (cartItems[index].quantity || 1) > 1) {
+                        cartItems[index].quantity = (cartItems[index].quantity || 1) - 1;
+                        cartItems[index].price = cartItems[index].basePrice * cartItems[index].quantity;
+                    }
+                    
+                    updateCartCount();
+                    updateCartItems();
+                });
+            });
+        }
+        
+        function sendOtp() {
+            const phone = customerPhone.value;
+            if (phone.length !== 10) {
+                showToast('Please enter a valid 10-digit phone number', true);
+                return;
+            }
+            
+            // Generate a random 6-digit OTP
+            generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+            
+            // Simulate sending OTP (in a real app, this would call an API)
+            showToast(`OTP sent to ${phone}`);
+            otpSection.style.display = 'block';
+            
+            // In a real app, you would send this OTP to the user's phone via SMS
+            console.log(`OTP for ${phone}: ${generatedOtp}`);
+        }
+        
+        function verifyOtp() {
+            const enteredOtp = otpInput.value;
+            
+            if (enteredOtp === generatedOtp) {
+                isPhoneVerified = true;
+                showToast('Phone number verified successfully!');
+                updateConfirmOrderButton();
+            } else {
+                showToast('Invalid OTP. Please try again.', true);
+            }
+        }
+        
+        function updateConfirmOrderButton() {
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+            
+            confirmOrderBtn.disabled = !(name && phone && address && isPhoneVerified);
+        }
+        
+        function initiatePhonePePayment() {
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+            
+            if (!name || !phone || !address) {
+                showToast('Please fill all required fields', true);
+                return;
+            }
+            
+            if (!isPhoneVerified) {
+                showToast('Please verify your phone number first', true);
+                return;
+            }
+            
+            // Calculate total amount
+            const subtotal = cartItems.reduce((sum, item) => sum + item.price, 0);
+            const total = subtotal + 15;
+            
+            // Show PhonePe payment modal
+            phonePeAmount.textContent = `₹${total}`;
+            toggleModal(checkoutModal);
+            toggleModal(phonePeModal);
+            
+            // Start payment timer
+            timeLeft = 600;
+            updatePaymentTimer();
+            paymentInterval = setInterval(updatePaymentTimer, 1000);
+            
+            // Simulate payment processing
+            simulatePaymentProcessing();
+        }
+        
+        function updatePaymentTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            paymentTimer.textContent = `Time remaining: ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(paymentInterval);
+                paymentTimer.textContent = 'Payment timed out';
+            } else {
+                timeLeft--;
+            }
+        }
+        
+        function simulatePaymentProcessing() {
+            // Simulate payment processing delay
+            setTimeout(() => {
+                clearInterval(paymentInterval);
+                paymentSuccess.style.display = 'block';
+                paymentTimer.style.display = 'none';
+                cancelPayment.style.display = 'none';
+                paymentDone.style.display = 'block';
+                
+                // In a real app, you would verify the payment with your backend
+            }, 5000); // Simulate 5 second payment processing
+        }
+        
+        function closePhonePeModal() {
+            clearInterval(paymentInterval);
+            phonePeModal.classList.remove('active');
+            overlay.classList.remove('active');
+            paymentSuccess.style.display = 'none';
+            paymentTimer.style.display = 'block';
+            cancelPayment.style.display = 'block';
+            paymentDone.style.display = 'none';
+        }
+        
+        function placeOrder() {
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+            const specialInstructions = document.getElementById('specialInstructions').value;
+            const paymentMethod = 'phonepe';
+            
+            // Create new order
+            const newOrder = {
+                id: generateOrderId(),
+                customer: { name, phone, address },
+                items: cartItems.map(item => ({
+                    name: item.name,
+                    variant: item.variant,
+                    price: item.price,
+                    quantity: item.quantity || 1,
+                    basePrice: item.basePrice
+                })),
+                specialInstructions,
+                paymentMethod,
+                status: 'received',
+                createdAt: new Date().toISOString(),
+                subtotal: cartItems.reduce((sum, item) => sum + item.price, 0),
+                delivery: 15,
+                total: cartItems.reduce((sum, item) => sum + item.price, 0) + 15
+            };
+            
+            // Add to orders array
+            allOrders.push(newOrder);
+            saveOrdersToStorage();
+            
+            // Show success message
+            showToast('Order placed successfully! Staff has been notified.');
+            
+            // Reset cart and close modals
+            cartItems = [];
+            updateCartCount();
+            updateCartItems();
+            
+            // Clear form
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerPhone').value = '';
+            document.getElementById('customerAddress').value = '';
+            document.getElementById('specialInstructions').value = '';
+            phoneVerification.style.display = 'none';
+            otpSection.style.display = 'none';
+            isPhoneVerified = false;
+            updateConfirmOrderButton();
+            
+            // If staff panel is open, refresh orders
+            if (staffPanel.classList.contains('active')) {
+                renderStaffOrders();
+                updateStaffStats();
+            }
+        }
+        
+        function staffLogin() {
+            const staffId = document.getElementById('staffId').value;
+            const password = document.getElementById('staffPassword').value;
+            
+            if (!staffId || !password) {
+                showToast('Please enter staff ID and password', true);
+                return;
+            }
+            
+            // Simple authentication
+            if (staffId === 'staff' && password === 'password') {
+                toggleModal(loginModal);
+                staffPanel.classList.add('active');
+                overlay.classList.add('active');
+                renderStaffOrders();
+                updateStaffStats();
+            } else {
+                showToast('Invalid staff ID or password', true);
+            }
+        }
+        
+        function loadOrdersFromStorage() {
+            const orders = localStorage.getItem('vybbe_orders');
+            if (orders) {
+                allOrders = JSON.parse(orders);
+            }
+        }
+        
+        function saveOrdersToStorage() {
+            localStorage.setItem('vybbe_orders', JSON.stringify(allOrders));
+        }
+        
+        function generateOrderId() {
+            return 'ORD-' + Date.now();
+        }
+        
+        function renderStaffOrders() {
+            let filteredOrders = allOrders;
+            
+            if (currentFilter !== 'all') {
+                filteredOrders = allOrders.filter(order => order.status === currentFilter);
+            }
+            
+            // Sort by date (newest first)
+            filteredOrders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            
+            if (filteredOrders.length === 0) {
+                ordersContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-list"></i>
+                        <p>No ${currentFilter === 'all' ? '' : currentFilter} orders found.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            ordersContainer.innerHTML = filteredOrders.map(order => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <div class="order-id">${order.id}</div>
+                            <div class="order-time">${formatDate(order.createdAt)}</div>
+                        </div>
+                        <div class="order-status status-${order.status}">
+                            ${order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                        </div>
+                    </div>
+                    
+                    <div class="order-customer">
+                        <div class="customer-name">${order.customer.name}</div>
+                        <div class="customer-info">
+                            ${order.customer.phone} • ${order.customer.address}
+                        </div>
+                    </div>
+                    
+                    <div class="order-items">
+                        ${order.items.map(item => `
+                            <div class="order-item">
+                                <span>
+                                    <span class="item-quantity">${item.quantity || 1}x</span>
+                                    ${item.name}
+                                    ${item.variant ? `(${item.variant})` : ''}
+                                </span>
+                                <span>₹${item.price}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    ${order.specialInstructions ? `
+                        <div class="special-instructions">
+                            <strong>Instructions:</strong> ${order.specialInstructions}
+                        </div>
+                    ` : ''}
+                    
+                    <div class="order-totals">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span>₹${order.subtotal}</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Delivery:</span>
+                            <span>₹${order.delivery}</span>
+                        </div>
+                        <div class="total-row total-final">
+                            <span>Total:</span>
+                            <span>₹${order.total}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="order-actions">
+                        ${order.status === 'received' ? `
+                            <button class="action-btn btn-preparing" onclick="updateOrderStatus('${order.id}', 'preparing')">
+                                Start Preparing
+                            </button>
+                        ` : ''}
+                        
+                        ${order.status === 'preparing' ? `
+                            <button class="action-btn btn-delivered" onclick="updateOrderStatus('${order.id}', 'delivered')">
+                                Mark as Delivered
+                            </button>
+                        ` : ''}
+                        
+                        ${order.status !== 'cancelled' && order.status !== 'delivered' ? `
+                            <button class="action-btn btn-cancelled" onclick="updateOrderStatus('${order.id}', 'cancelled')">
+                                Cancel Order
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function updateOrderStatus(orderId, status) {
+            const orderIndex = allOrders.findIndex(order => order.id === orderId);
+            if (orderIndex !== -1) {
+                allOrders[orderIndex].status = status;
+                saveOrdersToStorage();
+                renderStaffOrders();
+                updateStaffStats();
+                showToast(`Order status updated to ${status}`);
+            }
+        }
+        
+        function filterOrders(status) {
+            currentFilter = status;
+            filterButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-status') === status);
+            });
+            renderStaffOrders();
+        }
+        
+        function updateStaffStats() {
+            document.getElementById('totalOrders').textContent = allOrders.length;
+            document.getElementById('receivedOrders').textContent = allOrders.filter(order => order.status === 'received').length;
+            document.getElementById('preparingOrders').textContent = allOrders.filter(order => order.status === 'preparing').length;
+            document.getElementById('deliveredOrders').textContent = allOrders.filter(order => order.status === 'delivered').length;
+        }
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleTimeString() + ' • ' + date.toLocaleDateString();
+        }
+    </script>
+</body>
+</html>
